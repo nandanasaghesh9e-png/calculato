@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtSphere</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+color:white;
+min-height:100vh;
+}
+
+header{
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,.08);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+background:linear-gradient(to right,#60a5fa,#c084fc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+opacity:.8;
+}
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin-top:20px;
+background:linear-gradient(to right,#3b82f6,#8b5cf6);
+color:white;
+font-size:1rem;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:20px;
+padding:25px;
+margin:30px 0;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+font-size:.9rem;
+}
+
+.like-btn{
+background:#8b5cf6;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.search{
+margin-bottom:20px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:50px;
+background:rgba(0,0,0,.2);
+}
+
+.toggle{
+background:white;
+color:black;
+padding:10px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.light{
+background:#f3f4f6;
+color:#111;
+}
+
+.light header{
+background:white;
+}
+
+.light .glass,
+.light .card{
+background:white;
+color:black;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎨 ArtSphere</div>
+
+<nav>
+<a href="#upload">Upload</a>
+<a href="#gallery">Gallery</a>
+<a href="#services">Services</a>
+</nav>
+
+<div class="toggle" onclick="toggleTheme()">🌙</div>
+</header>
+
+<section class="hero">
+<h1>Share Your Creativity</h1>
+<p>Upload artwork, showcase your talent, connect with artists and offer creative services.</p>
+<button class="btn">Explore Gallery</button>
+</section>
+
+<div class="container">
+
+<div class="glass">
+<h2>Featured Artist</h2>
+<p><b>Emma Watson</b> — Digital Illustrator</p>
+<p>1.2k Followers • 5.0 Rating</p>
+</div>
+
+<section id="upload" class="glass">
+<h2>Upload Artwork</h2>
+
+<input type="text" id="title" placeholder="Artwork Title">
+
+<select id="category">
+<option>Digital Art</option>
+<option>Painting</option>
+<option>Sketch</option>
+<option>Photography</option>
+</select>
+
+<textarea id="description" placeholder="Description"></textarea>
+
+<input type="file" id="imageInput">
+
+<button class="btn" onclick="uploadArt()">Upload Artwork</button>
+</section>
+
+<section id="gallery" class="glass">
+<h2>Community Gallery</h2>
+
+<input class="search" type="text" id="searchBox" placeholder="Search artworks..." onkeyup="searchArt()">
+
+<div class="gallery" id="galleryContainer"></div>
+</section>
+
+<section id="services" class="glass">
+<h2>Art Services Marketplace</h2>
+
+<div class="gallery">
+
+<div class="card">
+<div class="card-content">
+<h3>Portrait Commission</h3>
+<p>₹1000</p>
+<p>Delivery: 3 Days</p>
+<button class="btn">Order</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Logo Design</h3>
+<p>₹1500</p>
+<p>Delivery: 2 Days</p>
+<button class="btn">Order</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+<h3>Digital Painting</h3>
+<p>₹2500</p>
+<p>Delivery: 5 Days</p>
+<button class="btn">Order</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="glass">
+<h2>Artist Dashboard</h2>
+
+<p>Total Uploads: <span id="uploads">0</span></p>
+<p>Total Likes: <span id="likes">0</span></p>
+<p>Total Views: <span id="views">0</span></p>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 ArtSphere | School Exhibition Project</p>
+</footer>
+
+<script>
+
+let totalLikes = 0;
+let totalViews = 0;
+
+function uploadArt(){
+
+let title = document.getElementById("title").value;
+let desc = document.getElementById("description").value;
+let file = document.getElementById("imageInput").files[0];
+
+if(!title || !file){
+alert("Please enter title and image");
+return;
+}
+
+let reader = new FileReader();
+
+reader.onload = function(e){
+
+let gallery = document.getElementById("galleryContainer");
+
+let card = document.createElement("div");
+card.className = "card";
+
+card.innerHTML = `
+<img src="${e.target.result}">
+<div class="card-content">
+<h3>${title}</h3>
+<p>${desc}</p>
+
+<div class="stats">
+<span>👁️ 10</span>
+<span>⭐ 5.0</span>
+</div>
+
+<button class="like-btn" onclick="likeArt(this)">
+❤️ Like
+</button>
+</div>
+`;
+
+gallery.prepend(card);
+
+document.getElementById("uploads").textContent =
+gallery.children.length;
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+function likeArt(btn){
+totalLikes++;
+document.getElementById("likes").textContent = totalLikes;
+btn.innerHTML="❤️ Liked";
+}
+
+function searchArt(){
+
+let filter =
+document.getElementById("searchBox")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let text =
+card.innerText.toLowerCase();
+
+card.style.display =
+text.includes(filter)
+? "block"
+: "none";
+
+});
+}
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+</script>
+
+</body>
+</html>
